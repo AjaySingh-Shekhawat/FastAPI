@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI,Request,status
 from .models import Base
 from .database import engine
@@ -8,7 +9,14 @@ app = FastAPI()
 Base.metadata.create_all(bind=engine)
 
 # app.mount("/static",StaticFiles(directory="ToDoApp/static"),name="static")
-app.mount("/static",StaticFiles(directory="static"),name="static")
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app.mount(
+    "/static",
+    StaticFiles(directory=os.path.join(BASE_DIR, "static")),
+    name="static"
+)
 
 @app.get('/')
 def test(request: Request):
